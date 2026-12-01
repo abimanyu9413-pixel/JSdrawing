@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Drawing Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 30px;
+            background-color: #f4f4f9;
+        }
+        .controls {
+            margin-bottom: 15px;
+        }
+        select, button {
+            padding: 8px 12px;
+            font-size: 16px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #ffffff;
+            cursor: crosshair;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>JavaScript Drawing Application</h2>
+
+    <!-- Drop-down list to select the shape -->
+    <div class="controls">
+        <label for="shape">Select Shape: </label>
+        <select id="shape">
+            <option value="line">Line</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="circle">Circle</option>
+        </select>
+        <button onclick="clearCanvas()">Clear Canvas</button>
+    </div>
+
+    <!-- HTML5 Canvas element for the drawing area -->
+    <canvas id="drawingCanvas" width="700" height="450"></canvas>
+
+    <script>
+        // 1. Obtain the canvas element and 2D context
+        const canvas = document.getElementById("drawingCanvas");
+        const ctx = canvas.getContext("2d");
+        const shapeSelector = document.getElementById("shape");
+
+        let startX = 0;
+        let startY = 0;
+
+        // 2. Capture starting coordinates on mousedown
+        canvas.addEventListener("mousedown", function (e) {
+            startX = e.offsetX;
+            startY = e.offsetY;
+        });
+
+        // 3. Capture ending coordinates and draw shape on mouseup
+        canvas.addEventListener("mouseup", function (e) {
+            const endX = e.offsetX;
+            const endY = e.offsetY;
+            const selectedShape = shapeSelector.value;
+
+            ctx.beginPath();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#000000";
+
+            if (selectedShape === "line") {
+                // Draw Line using moveTo() and lineTo()
+                ctx.moveTo(startX, startY);
+                ctx.lineTo(endX, endY);
+                ctx.stroke();
+
+            } else if (selectedShape === "rectangle") {
+                // Draw Rectangle using strokeRect()
+                const width = endX - startX;
+                const height = endY - startY;
+                ctx.strokeRect(startX, startY, width, height);
+
+            } else if (selectedShape === "circle") {
+                // Draw Circle using arc()
+                const radius = Math.sqrt(Math.pow(endX - startX, 2) + Math.pow(endY - startY, 2));
+                ctx.arc(startX, startY, radius, 0, 2 * Math.PI);
+                ctx.stroke();
+            }
+        });
+
+        // Optional helper function to clear the canvas
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    </script>
+
+</body>
+</html>
